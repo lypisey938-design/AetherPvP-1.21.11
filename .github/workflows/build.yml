@@ -24,17 +24,17 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Gradle 8.14
+      - name: Setup Gradle 9.2.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '9.2.1'
 
       - name: Build Mod JAR
         run: |
           if [ -d "AetherPvP-1.21.11" ]; then
             cd AetherPvP-1.21.11
           fi
-          gradle build
+          gradle build --stacktrace
 
       - name: Upload Compiled JAR
         uses: actions/upload-artifact@v4
@@ -43,4 +43,5 @@ jobs:
           path: |
             **/build/libs/*.jar
             !**/build/libs/*-sources.jar
+            
             
